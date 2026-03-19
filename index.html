@@ -1,501 +1,485 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="zh-TW">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.4">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>單字學習卡 SRS</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* 3D 翻轉效果需要的自訂 CSS */
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    
+    /* 隱藏捲軸但保持可捲動 */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="zh-TW"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;單字學習卡 SRS&lt;/title&gt;</p>
-<p class="p2"><span class="Apple-converted-space">  </span></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://unpkg.com/lucide@latest"&gt;&lt;/script&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* 3D 翻轉效果需要的自訂 CSS */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.perspective-1000 { perspective: 1000px; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.transform-style-3d { transform-style: preserve-3d; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.backface-hidden { backface-visibility: hidden; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.rotate-y-180 { transform: rotateY(180deg); }</p>
-<p class="p2"><span class="Apple-converted-space">    </span></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* 隱藏捲軸但保持可捲動 */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.no-scrollbar::-webkit-scrollbar { display: none; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body class="min-h-screen bg-slate-100 flex flex-col items-center py-10 px-4 font-sans text-gray-800"&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="w-full max-w-2xl flex justify-between items-center mb-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1 class="text-2xl font-bold text-slate-700"&gt;單字學習卡&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="flex gap-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button onclick="toggleInfo(true)" class="flex items-center gap-2 px-4 py-2 bg-white border border-slate-300 rounded-lg shadow-sm hover:bg-slate-50 transition-colors text-slate-600 font-medium"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;i data-lucide="info" class="w-[18px] h-[18px]"&gt;&lt;/i&gt; 說明</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;input type="file" id="csv-upload" accept=".csv" class="hidden" onchange="handleFileUpload(event)" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button onclick="document.getElementById('csv-upload').click()" class="flex items-center gap-2 px-4 py-2 bg-white border border-slate-300 rounded-lg shadow-sm hover:bg-slate-50 transition-colors text-slate-600 font-medium"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;i data-lucide="upload" class="w-[18px] h-[18px]"&gt;&lt;/i&gt; 匯入 CSV</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="w-full max-w-2xl" id="app-container"&gt;</p>
-<p class="p2"><span class="Apple-converted-space">    </span></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="finish-screen" class="hidden bg-white rounded-3xl shadow-lg border border-slate-100 p-12 text-center"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 class="text-4xl font-bold text-slate-800 mb-6"&gt;🎉 完成練習！&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="text-lg text-slate-600 mb-8"&gt;您已經複習完所有的單字卡了。&lt;/p&gt;</p>
-<p class="p2"><span class="Apple-converted-space">      </span></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex justify-center gap-6 mb-10"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="text-center"&gt;&lt;div id="stat-again-final" class="text-2xl font-bold text-red-500"&gt;0&lt;/div&gt;&lt;div class="text-sm text-slate-500"&gt;Again&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="text-center"&gt;&lt;div id="stat-hard-final" class="text-2xl font-bold text-orange-500"&gt;0&lt;/div&gt;&lt;div class="text-sm text-slate-500"&gt;Hard&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="text-center"&gt;&lt;div id="stat-good-final" class="text-2xl font-bold text-blue-500"&gt;0&lt;/div&gt;&lt;div class="text-sm text-slate-500"&gt;Good&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="text-center"&gt;&lt;div id="stat-easy-final" class="text-2xl font-bold text-green-500"&gt;0&lt;/div&gt;&lt;div class="text-sm text-slate-500"&gt;Easy&lt;/div&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button onclick="restartPractice()" class="flex items-center justify-center gap-2 mx-auto px-8 py-4 bg-blue-500 hover:bg-blue-600 text-white rounded-xl font-bold text-lg transition-colors shadow-md hover:shadow-lg"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;i data-lucide="rotate-ccw" class="w-6 h-6"&gt;&lt;/i&gt; 重新開始</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="practice-screen"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="mb-5 flex flex-wrap sm:flex-nowrap items-center justify-between text-sm text-slate-500 font-medium bg-white px-4 py-3 rounded-xl shadow-sm border border-slate-200 gap-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex gap-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span title="Again 次數" class="text-red-500"&gt;Again: &lt;span id="stat-again"&gt;0&lt;/span&gt;&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span title="Hard 次數" class="text-orange-500"&gt;Hard: &lt;span id="stat-hard"&gt;0&lt;/span&gt;&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span title="Good 次數" class="text-blue-500"&gt;Good: &lt;span id="stat-good"&gt;0&lt;/span&gt;&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span title="Easy 次數" class="text-green-500"&gt;Easy: &lt;span id="stat-easy"&gt;0&lt;/span&gt;&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center gap-3 flex-1 sm:max-w-[200px] justify-end"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="w-full max-w-[100px] h-2 bg-slate-200 rounded-full overflow-hidden"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="progress-bar" class="h-full bg-blue-500 transition-all duration-300 ease-out" style="width: 0%"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span id="progress-text" class="tabular-nums font-bold text-slate-600"&gt;0 / 0&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="relative w-full h-[420px] cursor-pointer group perspective-1000" onclick="handleFlip()"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="card-inner" class="w-full h-full transition-transform duration-500 transform-style-3d relative"&gt;</p>
-<p class="p2"><span class="Apple-converted-space">          </span></p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="absolute inset-0 backface-hidden bg-white rounded-3xl shadow-lg border border-slate-100 flex items-center justify-center p-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center gap-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;h2 id="card-front-text" class="text-6xl font-extrabold text-slate-800 tracking-wide"&gt;&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;button onclick="speakFront(event)" class="p-3 text-blue-500 hover:bg-blue-50 rounded-full transition-colors" title="朗讀單字 (或按 Enter)"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;i data-lucide="volume-2" class="w-9 h-9"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="absolute bottom-6 text-slate-400 text-sm flex items-center gap-1"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;i data-lucide="rotate-ccw" class="w-3.5 h-3.5"&gt;&lt;/i&gt; 點擊翻面</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="absolute inset-0 backface-hidden bg-white rounded-3xl shadow-lg border border-slate-100 flex flex-col p-5 rotate-y-180 overflow-hidden"&gt;</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="w-full h-32 mb-3 shrink-0 rounded-xl overflow-hidden bg-slate-100 shadow-sm"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;img id="card-image" src="" alt="word image" class="w-full h-full object-cover" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="card-back-text" class="w-full flex-1 flex flex-col justify-start overflow-y-auto no-scrollbar"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mt-auto flex justify-between gap-3 border-t border-slate-100 pt-4" onclick="event.stopPropagation()"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;button onclick="handleRating('Again')" class="flex-1 py-3 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 font-bold text-base transition-colors shadow-sm tracking-wide"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>Again</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;button onclick="handleRating('Hard')" class="flex-1 py-3 rounded-xl bg-orange-50 text-orange-600 hover:bg-orange-100 font-bold text-base transition-colors shadow-sm tracking-wide"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>Hard</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;button onclick="handleRating('Good')" class="flex-1 py-3 rounded-xl bg-blue-50 text-blue-600 hover:bg-blue-100 font-bold text-base transition-colors shadow-sm tracking-wide"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>Good</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;button onclick="handleRating('Easy')" class="flex-1 py-3 rounded-xl bg-green-50 text-green-600 hover:bg-green-100 font-bold text-base transition-colors shadow-sm tracking-wide"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>Easy</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="info-modal" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center z-50 p-4" onclick="toggleInfo(false)"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 relative border border-slate-100" onclick="event.stopPropagation()"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button onclick="toggleInfo(false)" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 bg-slate-100 hover:bg-slate-200 p-1.5 rounded-full transition-colors"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">         </span>&lt;i data-lucide="x" class="w-[18px] h-[18px]"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3 class="text-xl font-bold mb-5 text-slate-800 flex items-center gap-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;i data-lucide="info" class="w-6 h-6 text-blue-500"&gt;&lt;/i&gt; 使用說明與快捷鍵</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="space-y-5"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">         </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">           </span>&lt;h4 class="font-bold text-slate-700 mb-3 border-b pb-2"&gt;⌨️ 快捷鍵操作&lt;/h4&gt;</p>
-<p class="p1"><span class="Apple-converted-space">           </span>&lt;ul class="text-[15px] text-slate-600 space-y-3"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">             </span>&lt;li class="flex items-center gap-3"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">               </span>&lt;kbd class="bg-slate-100 border border-slate-300 text-slate-700 px-2 py-1 rounded shadow-sm text-xs font-mono"&gt;Space&lt;/kbd&gt;<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">               </span>&lt;span&gt;卡片翻面&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">             </span>&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">             </span>&lt;li class="flex items-center gap-3"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">               </span>&lt;kbd class="bg-slate-100 border border-slate-300 text-slate-700 px-2 py-1 rounded shadow-sm text-xs font-mono"&gt;Enter&lt;/kbd&gt;<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">               </span>&lt;span&gt;朗讀目前發音&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">             </span>&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">             </span>&lt;li class="flex items-center gap-3"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">               </span>&lt;div class="flex gap-1"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                 </span>&lt;kbd class="bg-slate-100 border border-slate-300 text-slate-700 px-2 py-1 rounded shadow-sm text-xs font-mono"&gt;1&lt;/kbd&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                 </span>&lt;kbd class="bg-slate-100 border border-slate-300 text-slate-700 px-2 py-1 rounded shadow-sm text-xs font-mono"&gt;2&lt;/kbd&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                 </span>&lt;kbd class="bg-slate-100 border border-slate-300 text-slate-700 px-2 py-1 rounded shadow-sm text-xs font-mono"&gt;3&lt;/kbd&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                 </span>&lt;kbd class="bg-slate-100 border border-slate-300 text-slate-700 px-2 py-1 rounded shadow-sm text-xs font-mono"&gt;4&lt;/kbd&gt;</p>
-<p class="p1"><span class="Apple-converted-space">               </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">               </span>&lt;span&gt;選擇分類評估 &lt;span class="text-slate-400 text-sm"&gt;(限翻到背面時)&lt;/span&gt;&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">             </span>&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">           </span>&lt;/ul&gt;</p>
-<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">         </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">           </span>&lt;h4 class="font-bold text-slate-700 mb-3 border-b pb-2"&gt;📊 分類說明 (間隔重複系統)&lt;/h4&gt;</p>
-<p class="p1"><span class="Apple-converted-space">           </span>&lt;ul class="text-[15px] text-slate-600 space-y-3"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">             </span>&lt;li&gt;&lt;strong class="text-red-500"&gt;Again (重來)&lt;/strong&gt; : 完全忘記了，將在下一張之後立刻再次複習。&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">             </span>&lt;li&gt;&lt;strong class="text-orange-500"&gt;Hard (困難)&lt;/strong&gt; : 覺得困難，將退回至剩餘卡片的中間位置。&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">             </span>&lt;li&gt;&lt;strong class="text-blue-500"&gt;Good (良好)&lt;/strong&gt; : 記得但稍微猶豫，移至所有剩餘卡片的末端。&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">             </span>&lt;li&gt;&lt;strong class="text-green-500"&gt;Easy (簡單)&lt;/strong&gt; : 非常熟悉，從本次練習中直接移除。&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">           </span>&lt;/ul&gt;</p>
-<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 預設資料</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const defaultCSV = `arrive,arrive (v.) 到達、抵達 【詞性變化】 arrival (n.) 到達、抵達 【搭配詞】 arrive at the airport 到達機場；arrive in London 到達倫敦 【例句】 We arrived at the hotel very late at night. (我們在深夜很晚才到達飯店)</p>
-<p class="p1">believe,believe (v.) 相信、信任 【詞性變化】 belief (n.) 相信、信仰 【搭配詞】 believe in someone 信任某人 【例句】 I believe that everything will be fine. (我相信一切都會好轉。)</p>
-<p class="p1">careful,careful (adj.) 小心的、仔細的 【詞性變化】 carefully (adv.) 小心地；carefulness (n.) 細心 【搭配詞】 be careful with/about sth. 對某事小心 【例句】 Please be careful with that glass vase. (請小心拿那個玻璃花瓶。)</p>
-<p class="p1">dangerous,dangerous (adj.) 危險的 【詞性變化】 danger (n.) 危險 【搭配詞】 a dangerous situation 危險的處境 【例句】 It is dangerous to walk alone in this forest. (獨自走在這片森林裡是很危險的。)</p>
-<p class="p1">experience,experience (n./v.) 經驗、體驗 【詞性變化】 experienced (adj.) 有經驗的 【搭配詞】 work experience 工作經驗 【例句】 Travelling gives us a lot of valuable experience. (旅遊帶給我們許多寶貴的經驗。)</p>
-<p class="p1">follow,follow (v.) 跟隨、遵循 【詞性變化】 follower (n.) 追隨者 【搭配詞】 follow the rules 遵守規則 【例句】 The dog followed its owner everywhere. (那狗隨處跟著主人。)`;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 狀態變數</p>
-<p class="p1"><span class="Apple-converted-space">    </span>let initialCards = [];</p>
-<p class="p1"><span class="Apple-converted-space">    </span>let reviewQueue = [];</p>
-<p class="p1"><span class="Apple-converted-space">    </span>let stats = { again: 0, hard: 0, good: 0, easy: 0 };</p>
-<p class="p1"><span class="Apple-converted-space">    </span>let isFinished = false;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>let isFlipped = false;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>let isInfoOpen = false;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>let hasInteracted = false;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const STORAGE_KEY = 'flashcard_app_progress';</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 初始化應用程式</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function init() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>lucide.createIcons();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>setupKeyboardListeners();</p>
-<p class="p2"><span class="Apple-converted-space">      </span></p>
-<p class="p1"><span class="Apple-converted-space">      </span>// 嘗試載入先前的進度，若無則載入預設資料</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (!loadProgress()) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>parseCSV(defaultCSV);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 儲存進度到 localStorage</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function saveProgress() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const state = {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>initialCards,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>reviewQueue,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>stats,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>isFinished</p>
-<p class="p1"><span class="Apple-converted-space">      </span>};</p>
-<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem(STORAGE_KEY, JSON.stringify(state));</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 從 localStorage 讀取進度</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function loadProgress() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const savedState = localStorage.getItem(STORAGE_KEY);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (savedState) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>try {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>const state = JSON.parse(savedState);</p>
-<p class="p1"><span class="Apple-converted-space">          </span>// 確保載入的資料有效</p>
-<p class="p1"><span class="Apple-converted-space">          </span>if (state.initialCards &amp;&amp; state.initialCards.length &gt; 0) {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>initialCards = state.initialCards;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>reviewQueue = state.reviewQueue;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>stats = state.stats;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>isFinished = state.isFinished;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>isFlipped = false; // 重新載入時保持翻回正面</p>
-<p class="p1"><span class="Apple-converted-space">            </span>updateUI();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>return true;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>} catch (e) {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>console.error("讀取進度失敗:", e);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return false;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 解析 CSV 邏輯</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function parseCSV(csvText) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const lines = csvText.split('\n');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const parsedCards = lines</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.map(line =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>const firstCommaIdx = line.indexOf(',');</p>
-<p class="p1"><span class="Apple-converted-space">          </span>if (firstCommaIdx === -1) return null;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>return {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>front: line.substring(0, firstCommaIdx).trim(),</p>
-<p class="p1"><span class="Apple-converted-space">            </span>back: line.substring(firstCommaIdx + 1).trim()</p>
-<p class="p1"><span class="Apple-converted-space">          </span>};</p>
-<p class="p1"><span class="Apple-converted-space">        </span>})</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.filter(card =&gt; card !== null &amp;&amp; card.front !== '');</p>
-<p class="p2"><span class="Apple-converted-space">      </span></p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (parsedCards.length &gt; 0) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>initialCards = parsedCards;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>reviewQueue = [...parsedCards];</p>
-<p class="p1"><span class="Apple-converted-space">        </span>stats = { again: 0, hard: 0, good: 0, easy: 0 };</p>
-<p class="p1"><span class="Apple-converted-space">        </span>isFinished = false;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>isFlipped = false;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>updateUI();</p>
-<p class="p1"><span class="Apple-converted-space">        </span>saveProgress();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 處理上傳檔案</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function handleFileUpload(event) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const file = event.target.files[0];</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (file) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const reader = new FileReader();</p>
-<p class="p1"><span class="Apple-converted-space">        </span>reader.onload = (e) =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>parseCSV(e.target.result);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>};</p>
-<p class="p1"><span class="Apple-converted-space">        </span>reader.readAsText(file);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 控制 UI 畫面更新</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function updateUI() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const practiceScreen = document.getElementById('practice-screen');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const finishScreen = document.getElementById('finish-screen');</p>
-<p class="p2"><span class="Apple-converted-space">      </span></p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (isFinished) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>practiceScreen.classList.add('hidden');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>finishScreen.classList.remove('hidden');</p>
-<p class="p2"><span class="Apple-converted-space">        </span></p>
-<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('stat-again-final').innerText = stats.again;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('stat-hard-final').innerText = stats.hard;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('stat-good-final').innerText = stats.good;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('stat-easy-final').innerText = stats.easy;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>practiceScreen.classList.remove('hidden');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>finishScreen.classList.add('hidden');</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>// 更新進度與統計</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('stat-again').innerText = stats.again;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('stat-hard').innerText = stats.hard;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('stat-good').innerText = stats.good;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('stat-easy').innerText = stats.easy;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>const progressPercentage = ((initialCards.length - reviewQueue.length) / initialCards.length) * 100;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('progress-bar').style.width = `${progressPercentage}%`;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('progress-text').innerText = `${reviewQueue.length} / ${initialCards.length}`;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>// 翻轉卡片狀態</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const cardInner = document.getElementById('card-inner');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (isFlipped) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>cardInner.classList.add('rotate-y-180');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>cardInner.classList.remove('rotate-y-180');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>// 渲染目前卡片內容</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (reviewQueue.length &gt; 0) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const currentCard = reviewQueue[0];</p>
-<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('card-front-text').innerText = currentCard.front;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('card-image').src = `https://loremflickr.com/400/200/${encodeURIComponent(currentCard.front)}`;</p>
-<p class="p2"><span class="Apple-converted-space">        </span></p>
-<p class="p1"><span class="Apple-converted-space">        </span>renderBackText(currentCard.back);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>preloadImages();</p>
-<p class="p2"><span class="Apple-converted-space">        </span></p>
-<p class="p1"><span class="Apple-converted-space">        </span>if (hasInteracted) speakCurrentFace();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 解析背面文字並加入發音按鈕</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function renderBackText(text) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const container = document.getElementById('card-back-text');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>container.innerHTML = ''; // 清空</p>
-<p class="p2"><span class="Apple-converted-space">      </span></p>
-<p class="p1"><span class="Apple-converted-space">      </span>const parts = text.split(/(?=【)/);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>parts.forEach(part =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const trimmed = part.trim();</p>
-<p class="p1"><span class="Apple-converted-space">        </span>if(!trimmed) return;</p>
-<p class="p2"><span class="Apple-converted-space">        </span></p>
-<p class="p1"><span class="Apple-converted-space">        </span>const isExample = trimmed.includes('【例句】');</p>
-<p class="p2"><span class="Apple-converted-space">        </span></p>
-<p class="p1"><span class="Apple-converted-space">        </span>const div = document.createElement('div');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>div.className = "mb-1.5 text-slate-700 leading-snug text-[15px] flex items-start";</p>
-<p class="p2"><span class="Apple-converted-space">        </span></p>
-<p class="p1"><span class="Apple-converted-space">        </span>const span = document.createElement('span');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>span.className = "flex-1";</p>
-<p class="p1"><span class="Apple-converted-space">        </span>span.innerText = trimmed;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>div.appendChild(span);</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>if (isExample) {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>const btn = document.createElement('button');</p>
-<p class="p1"><span class="Apple-converted-space">          </span>btn.className = "ml-2 p-1.5 text-blue-500 hover:bg-blue-50 rounded-full transition-colors shrink-0";</p>
-<p class="p1"><span class="Apple-converted-space">          </span>btn.title = "朗讀例句 (或按 Enter)";</p>
-<p class="p1"><span class="Apple-converted-space">          </span>btn.onclick = (e) =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>e.stopPropagation();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>hasInteracted = true;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>speak(extractExampleSentence(trimmed));</p>
-<p class="p1"><span class="Apple-converted-space">          </span>};</p>
-<p class="p1"><span class="Apple-converted-space">          </span>// 插入 Lucide 圖示 HTML</p>
-<p class="p1"><span class="Apple-converted-space">          </span>btn.innerHTML = `&lt;i data-lucide="volume-2" class="w-5 h-5"&gt;&lt;/i&gt;`;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>div.appendChild(btn);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><span class="Apple-converted-space">        </span></p>
-<p class="p1"><span class="Apple-converted-space">        </span>container.appendChild(div);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>});</p>
-<p class="p1"><span class="Apple-converted-space">      </span>// 重新建立圖示</p>
-<p class="p1"><span class="Apple-converted-space">      </span>lucide.createIcons();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 擷取英文例句</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function extractExampleSentence(text) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const match = text.match(/【例句】([^（(]+)/);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return match &amp;&amp; match[1] ? match[1].trim() : text;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 語音朗讀</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function speak(text) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (!text || !window.speechSynthesis) return;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>window.speechSynthesis.cancel();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const utterance = new SpeechSynthesisUtterance(text);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>utterance.lang = 'en-US';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>window.speechSynthesis.speak(utterance);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function speakFront(event) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if(event) event.stopPropagation();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>hasInteracted = true;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (reviewQueue.length &gt; 0) speak(reviewQueue[0].front);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function speakCurrentFace() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (reviewQueue.length === 0) return;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (!isFlipped) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>speak(reviewQueue[0].front);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>speak(extractExampleSentence(reviewQueue[0].back));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 預載圖片</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function preloadImages() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const preloadCount = Math.min(4, reviewQueue.length);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>for (let i = 0; i &lt; preloadCount; i++) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const word = reviewQueue[i].front;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const img = new Image();</p>
-<p class="p1"><span class="Apple-converted-space">        </span>img.src = `https://loremflickr.com/400/200/${encodeURIComponent(word)}`;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 卡片翻面</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function handleFlip() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (isFinished) return;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>hasInteracted = true;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>isFlipped = !isFlipped;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>updateUI();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// SRS 評等邏輯</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function handleRating(rating) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>hasInteracted = true;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>stats[rating.toLowerCase()] += 1;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>const current = reviewQueue[0];</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const rest = reviewQueue.slice(1);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>let newQueue = [];</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>switch(rating) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>case 'Again':</p>
-<p class="p1"><span class="Apple-converted-space">          </span>if (rest.length === 0) newQueue = [current];</p>
-<p class="p1"><span class="Apple-converted-space">          </span>else newQueue = [rest[0], current, ...rest.slice(1)];</p>
-<p class="p1"><span class="Apple-converted-space">          </span>break;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>case 'Hard':</p>
-<p class="p1"><span class="Apple-converted-space">          </span>if (rest.length === 0) newQueue = [current];</p>
-<p class="p1"><span class="Apple-converted-space">          </span>else {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const mid = Math.floor(rest.length / 2);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>newQueue = [...rest.slice(0, mid), current, ...rest.slice(mid)];</p>
-<p class="p1"><span class="Apple-converted-space">          </span>}</p>
-<p class="p1"><span class="Apple-converted-space">          </span>break;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>case 'Good':</p>
-<p class="p1"><span class="Apple-converted-space">          </span>newQueue = [...rest, current];</p>
-<p class="p1"><span class="Apple-converted-space">          </span>break;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>case 'Easy':</p>
-<p class="p1"><span class="Apple-converted-space">          </span>newQueue = rest;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>break;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>reviewQueue = newQueue;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>isFlipped = false;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (newQueue.length === 0) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>isFinished = true;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>updateUI();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>saveProgress();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 重新開始</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function restartPractice() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>reviewQueue = [...initialCards];</p>
-<p class="p1"><span class="Apple-converted-space">      </span>stats = { again: 0, hard: 0, good: 0, easy: 0 };</p>
-<p class="p1"><span class="Apple-converted-space">      </span>isFinished = false;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>isFlipped = false;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>updateUI();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>saveProgress();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 說明視窗開關</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function toggleInfo(show) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>isInfoOpen = show;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const modal = document.getElementById('info-modal');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (show) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>modal.classList.remove('hidden');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>modal.classList.add('hidden');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 監聽鍵盤快捷鍵</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function setupKeyboardListeners() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>window.addEventListener('keydown', (e) =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>if (isInfoOpen) return;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>if (e.key === 'Enter') {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>e.preventDefault();</p>
-<p class="p1"><span class="Apple-converted-space">          </span>hasInteracted = true;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>speakCurrentFace();</p>
-<p class="p1"><span class="Apple-converted-space">        </span>} else if (e.code === 'Space') {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>e.preventDefault();</p>
-<p class="p1"><span class="Apple-converted-space">          </span>handleFlip();</p>
-<p class="p1"><span class="Apple-converted-space">        </span>} else if (isFlipped &amp;&amp; !isFinished) {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>if (e.key === '1') { e.preventDefault(); handleRating('Again'); }</p>
-<p class="p1"><span class="Apple-converted-space">          </span>if (e.key === '2') { e.preventDefault(); handleRating('Hard'); }</p>
-<p class="p1"><span class="Apple-converted-space">          </span>if (e.key === '3') { e.preventDefault(); handleRating('Good'); }</p>
-<p class="p1"><span class="Apple-converted-space">          </span>if (e.key === '4') { e.preventDefault(); handleRating('Easy'); }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 啟動 App</p>
-<p class="p1"><span class="Apple-converted-space">    </span>window.onload = init;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+<body class="min-h-screen bg-slate-100 flex flex-col items-center py-10 px-4 font-sans text-gray-800">
+
+  <div class="w-full max-w-2xl flex justify-between items-center mb-8">
+    <h1 class="text-2xl font-bold text-slate-700">單字學習卡</h1>
+    <div class="flex gap-2">
+      <button onclick="toggleInfo(true)" class="flex items-center gap-2 px-4 py-2 bg-white border border-slate-300 rounded-lg shadow-sm hover:bg-slate-50 transition-colors text-slate-600 font-medium">
+        <i data-lucide="info" class="w-[18px] h-[18px]"></i> 說明
+      </button>
+      <input type="file" id="csv-upload" accept=".csv" class="hidden" onchange="handleFileUpload(event)" />
+      <button onclick="document.getElementById('csv-upload').click()" class="flex items-center gap-2 px-4 py-2 bg-white border border-slate-300 rounded-lg shadow-sm hover:bg-slate-50 transition-colors text-slate-600 font-medium">
+        <i data-lucide="upload" class="w-[18px] h-[18px]"></i> 匯入 CSV
+      </button>
+    </div>
+  </div>
+
+  <div class="w-full max-w-2xl" id="app-container">
+    
+    <div id="finish-screen" class="hidden bg-white rounded-3xl shadow-lg border border-slate-100 p-12 text-center">
+      <h2 class="text-4xl font-bold text-slate-800 mb-6">🎉 完成練習！</h2>
+      <p class="text-lg text-slate-600 mb-8">您已經複習完所有的單字卡了。</p>
+      
+      <div class="flex justify-center gap-6 mb-10">
+        <div class="text-center"><div id="stat-again-final" class="text-2xl font-bold text-red-500">0</div><div class="text-sm text-slate-500">Again</div></div>
+        <div class="text-center"><div id="stat-hard-final" class="text-2xl font-bold text-orange-500">0</div><div class="text-sm text-slate-500">Hard</div></div>
+        <div class="text-center"><div id="stat-good-final" class="text-2xl font-bold text-blue-500">0</div><div class="text-sm text-slate-500">Good</div></div>
+        <div class="text-center"><div id="stat-easy-final" class="text-2xl font-bold text-green-500">0</div><div class="text-sm text-slate-500">Easy</div></div>
+      </div>
+
+      <button onclick="restartPractice()" class="flex items-center justify-center gap-2 mx-auto px-8 py-4 bg-blue-500 hover:bg-blue-600 text-white rounded-xl font-bold text-lg transition-colors shadow-md hover:shadow-lg">
+        <i data-lucide="rotate-ccw" class="w-6 h-6"></i> 重新開始
+      </button>
+    </div>
+
+    <div id="practice-screen">
+      <div class="mb-5 flex flex-wrap sm:flex-nowrap items-center justify-between text-sm text-slate-500 font-medium bg-white px-4 py-3 rounded-xl shadow-sm border border-slate-200 gap-4">
+        <div class="flex gap-4">
+          <span title="Again 次數" class="text-red-500">Again: <span id="stat-again">0</span></span>
+          <span title="Hard 次數" class="text-orange-500">Hard: <span id="stat-hard">0</span></span>
+          <span title="Good 次數" class="text-blue-500">Good: <span id="stat-good">0</span></span>
+          <span title="Easy 次數" class="text-green-500">Easy: <span id="stat-easy">0</span></span>
+        </div>
+        <div class="flex items-center gap-3 flex-1 sm:max-w-[200px] justify-end">
+          <div class="w-full max-w-[100px] h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-blue-500 transition-all duration-300 ease-out" style="width: 0%"></div>
+          </div>
+          <span id="progress-text" class="tabular-nums font-bold text-slate-600">0 / 0</span>
+        </div>
+      </div>
+
+      <div class="relative w-full h-[420px] cursor-pointer group perspective-1000" onclick="handleFlip()">
+        <div id="card-inner" class="w-full h-full transition-transform duration-500 transform-style-3d relative">
+          
+          <div class="absolute inset-0 backface-hidden bg-white rounded-3xl shadow-lg border border-slate-100 flex items-center justify-center p-8">
+            <div class="flex items-center gap-4">
+              <h2 id="card-front-text" class="text-6xl font-extrabold text-slate-800 tracking-wide"></h2>
+              <button onclick="speakFront(event)" class="p-3 text-blue-500 hover:bg-blue-50 rounded-full transition-colors" title="朗讀單字 (或按 Enter)">
+                <i data-lucide="volume-2" class="w-9 h-9"></i>
+              </button>
+            </div>
+            <div class="absolute bottom-6 text-slate-400 text-sm flex items-center gap-1">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> 點擊翻面
+            </div>
+          </div>
+
+          <div class="absolute inset-0 backface-hidden bg-white rounded-3xl shadow-lg border border-slate-100 flex flex-col p-5 rotate-y-180 overflow-hidden">
+            
+            <div class="w-full h-32 mb-3 shrink-0 rounded-xl overflow-hidden bg-slate-100 shadow-sm">
+              <img id="card-image" src="" alt="word image" class="w-full h-full object-cover" />
+            </div>
+
+            <div id="card-back-text" class="w-full flex-1 flex flex-col justify-start overflow-y-auto no-scrollbar">
+              </div>
+            
+            <div class="mt-auto flex justify-between gap-3 border-t border-slate-100 pt-4" onclick="event.stopPropagation()">
+              <button onclick="handleRating('Again')" class="flex-1 py-3 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 font-bold text-base transition-colors shadow-sm tracking-wide">
+                Again
+              </button>
+              <button onclick="handleRating('Hard')" class="flex-1 py-3 rounded-xl bg-orange-50 text-orange-600 hover:bg-orange-100 font-bold text-base transition-colors shadow-sm tracking-wide">
+                Hard
+              </button>
+              <button onclick="handleRating('Good')" class="flex-1 py-3 rounded-xl bg-blue-50 text-blue-600 hover:bg-blue-100 font-bold text-base transition-colors shadow-sm tracking-wide">
+                Good
+              </button>
+              <button onclick="handleRating('Easy')" class="flex-1 py-3 rounded-xl bg-green-50 text-green-600 hover:bg-green-100 font-bold text-base transition-colors shadow-sm tracking-wide">
+                Easy
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="info-modal" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center z-50 p-4" onclick="toggleInfo(false)">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 relative border border-slate-100" onclick="event.stopPropagation()">
+      <button onclick="toggleInfo(false)" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 bg-slate-100 hover:bg-slate-200 p-1.5 rounded-full transition-colors">
+         <i data-lucide="x" class="w-[18px] h-[18px]"></i>
+      </button>
+      <h3 class="text-xl font-bold mb-5 text-slate-800 flex items-center gap-2">
+        <i data-lucide="info" class="w-6 h-6 text-blue-500"></i> 使用說明與快捷鍵
+      </h3>
+      <div class="space-y-5">
+         <div>
+           <h4 class="font-bold text-slate-700 mb-3 border-b pb-2">⌨️ 快捷鍵操作</h4>
+           <ul class="text-[15px] text-slate-600 space-y-3">
+             <li class="flex items-center gap-3">
+               <kbd class="bg-slate-100 border border-slate-300 text-slate-700 px-2 py-1 rounded shadow-sm text-xs font-mono">Space</kbd> 
+               <span>卡片翻面</span>
+             </li>
+             <li class="flex items-center gap-3">
+               <kbd class="bg-slate-100 border border-slate-300 text-slate-700 px-2 py-1 rounded shadow-sm text-xs font-mono">Enter</kbd> 
+               <span>朗讀目前發音</span>
+             </li>
+             <li class="flex items-center gap-3">
+               <div class="flex gap-1">
+                 <kbd class="bg-slate-100 border border-slate-300 text-slate-700 px-2 py-1 rounded shadow-sm text-xs font-mono">1</kbd>
+                 <kbd class="bg-slate-100 border border-slate-300 text-slate-700 px-2 py-1 rounded shadow-sm text-xs font-mono">2</kbd>
+                 <kbd class="bg-slate-100 border border-slate-300 text-slate-700 px-2 py-1 rounded shadow-sm text-xs font-mono">3</kbd>
+                 <kbd class="bg-slate-100 border border-slate-300 text-slate-700 px-2 py-1 rounded shadow-sm text-xs font-mono">4</kbd>
+               </div>
+               <span>選擇分類評估 <span class="text-slate-400 text-sm">(限翻到背面時)</span></span>
+             </li>
+           </ul>
+         </div>
+         <div>
+           <h4 class="font-bold text-slate-700 mb-3 border-b pb-2">📊 分類說明 (間隔重複系統)</h4>
+           <ul class="text-[15px] text-slate-600 space-y-3">
+             <li><strong class="text-red-500">Again (重來)</strong> : 完全忘記了，將在下一張之後立刻再次複習。</li>
+             <li><strong class="text-orange-500">Hard (困難)</strong> : 覺得困難，將退回至剩餘卡片的中間位置。</li>
+             <li><strong class="text-blue-500">Good (良好)</strong> : 記得但稍微猶豫，移至所有剩餘卡片的末端。</li>
+             <li><strong class="text-green-500">Easy (簡單)</strong> : 非常熟悉，從本次練習中直接移除。</li>
+           </ul>
+         </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 預設資料
+    const defaultCSV = `arrive,arrive (v.) 到達、抵達 【詞性變化】 arrival (n.) 到達、抵達 【搭配詞】 arrive at the airport 到達機場；arrive in London 到達倫敦 【例句】 We arrived at the hotel very late at night. (我們在深夜很晚才到達飯店)
+believe,believe (v.) 相信、信任 【詞性變化】 belief (n.) 相信、信仰 【搭配詞】 believe in someone 信任某人 【例句】 I believe that everything will be fine. (我相信一切都會好轉。)
+careful,careful (adj.) 小心的、仔細的 【詞性變化】 carefully (adv.) 小心地；carefulness (n.) 細心 【搭配詞】 be careful with/about sth. 對某事小心 【例句】 Please be careful with that glass vase. (請小心拿那個玻璃花瓶。)
+dangerous,dangerous (adj.) 危險的 【詞性變化】 danger (n.) 危險 【搭配詞】 a dangerous situation 危險的處境 【例句】 It is dangerous to walk alone in this forest. (獨自走在這片森林裡是很危險的。)
+experience,experience (n./v.) 經驗、體驗 【詞性變化】 experienced (adj.) 有經驗的 【搭配詞】 work experience 工作經驗 【例句】 Travelling gives us a lot of valuable experience. (旅遊帶給我們許多寶貴的經驗。)
+follow,follow (v.) 跟隨、遵循 【詞性變化】 follower (n.) 追隨者 【搭配詞】 follow the rules 遵守規則 【例句】 The dog followed its owner everywhere. (那狗隨處跟著主人。)`;
+
+    // 狀態變數
+    let initialCards = [];
+    let reviewQueue = [];
+    let stats = { again: 0, hard: 0, good: 0, easy: 0 };
+    let isFinished = false;
+    let isFlipped = false;
+    let isInfoOpen = false;
+    let hasInteracted = false;
+    const STORAGE_KEY = 'flashcard_app_progress';
+
+    // 初始化應用程式
+    function init() {
+      lucide.createIcons();
+      setupKeyboardListeners();
+      
+      // 嘗試載入先前的進度，若無則載入預設資料
+      if (!loadProgress()) {
+        parseCSV(defaultCSV);
+      }
+    }
+
+    // 儲存進度到 localStorage
+    function saveProgress() {
+      const state = {
+        initialCards,
+        reviewQueue,
+        stats,
+        isFinished
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // 從 localStorage 讀取進度
+    function loadProgress() {
+      const savedState = localStorage.getItem(STORAGE_KEY);
+      if (savedState) {
+        try {
+          const state = JSON.parse(savedState);
+          // 確保載入的資料有效
+          if (state.initialCards && state.initialCards.length > 0) {
+            initialCards = state.initialCards;
+            reviewQueue = state.reviewQueue;
+            stats = state.stats;
+            isFinished = state.isFinished;
+            isFlipped = false; // 重新載入時保持翻回正面
+            updateUI();
+            return true;
+          }
+        } catch (e) {
+          console.error("讀取進度失敗:", e);
+        }
+      }
+      return false;
+    }
+
+    // 解析 CSV 邏輯
+    function parseCSV(csvText) {
+      const lines = csvText.split('\n');
+      const parsedCards = lines
+        .map(line => {
+          const firstCommaIdx = line.indexOf(',');
+          if (firstCommaIdx === -1) return null;
+          return {
+            front: line.substring(0, firstCommaIdx).trim(),
+            back: line.substring(firstCommaIdx + 1).trim()
+          };
+        })
+        .filter(card => card !== null && card.front !== '');
+      
+      if (parsedCards.length > 0) {
+        initialCards = parsedCards;
+        reviewQueue = [...parsedCards];
+        stats = { again: 0, hard: 0, good: 0, easy: 0 };
+        isFinished = false;
+        isFlipped = false;
+        updateUI();
+        saveProgress();
+      }
+    }
+
+    // 處理上傳檔案
+    function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          parseCSV(e.target.result);
+        };
+        reader.readAsText(file);
+      }
+    }
+
+    // 控制 UI 畫面更新
+    function updateUI() {
+      const practiceScreen = document.getElementById('practice-screen');
+      const finishScreen = document.getElementById('finish-screen');
+      
+      if (isFinished) {
+        practiceScreen.classList.add('hidden');
+        finishScreen.classList.remove('hidden');
+        
+        document.getElementById('stat-again-final').innerText = stats.again;
+        document.getElementById('stat-hard-final').innerText = stats.hard;
+        document.getElementById('stat-good-final').innerText = stats.good;
+        document.getElementById('stat-easy-final').innerText = stats.easy;
+        return;
+      }
+
+      practiceScreen.classList.remove('hidden');
+      finishScreen.classList.add('hidden');
+
+      // 更新進度與統計
+      document.getElementById('stat-again').innerText = stats.again;
+      document.getElementById('stat-hard').innerText = stats.hard;
+      document.getElementById('stat-good').innerText = stats.good;
+      document.getElementById('stat-easy').innerText = stats.easy;
+
+      const progressPercentage = ((initialCards.length - reviewQueue.length) / initialCards.length) * 100;
+      document.getElementById('progress-bar').style.width = `${progressPercentage}%`;
+      document.getElementById('progress-text').innerText = `${reviewQueue.length} / ${initialCards.length}`;
+
+      // 翻轉卡片狀態
+      const cardInner = document.getElementById('card-inner');
+      if (isFlipped) {
+        cardInner.classList.add('rotate-y-180');
+      } else {
+        cardInner.classList.remove('rotate-y-180');
+      }
+
+      // 渲染目前卡片內容
+      if (reviewQueue.length > 0) {
+        const currentCard = reviewQueue[0];
+        document.getElementById('card-front-text').innerText = currentCard.front;
+        document.getElementById('card-image').src = `https://loremflickr.com/400/200/${encodeURIComponent(currentCard.front)}`;
+        
+        renderBackText(currentCard.back);
+        preloadImages();
+        
+        if (hasInteracted) speakCurrentFace();
+      }
+    }
+
+    // 解析背面文字並加入發音按鈕
+    function renderBackText(text) {
+      const container = document.getElementById('card-back-text');
+      container.innerHTML = ''; // 清空
+      
+      const parts = text.split(/(?=【)/);
+      parts.forEach(part => {
+        const trimmed = part.trim();
+        if(!trimmed) return;
+        
+        const isExample = trimmed.includes('【例句】');
+        
+        const div = document.createElement('div');
+        div.className = "mb-1.5 text-slate-700 leading-snug text-[15px] flex items-start";
+        
+        const span = document.createElement('span');
+        span.className = "flex-1";
+        span.innerText = trimmed;
+        div.appendChild(span);
+
+        if (isExample) {
+          const btn = document.createElement('button');
+          btn.className = "ml-2 p-1.5 text-blue-500 hover:bg-blue-50 rounded-full transition-colors shrink-0";
+          btn.title = "朗讀例句 (或按 Enter)";
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            hasInteracted = true;
+            speak(extractExampleSentence(trimmed));
+          };
+          // 插入 Lucide 圖示 HTML
+          btn.innerHTML = `<i data-lucide="volume-2" class="w-5 h-5"></i>`;
+          div.appendChild(btn);
+        }
+        
+        container.appendChild(div);
+      });
+      // 重新建立圖示
+      lucide.createIcons();
+    }
+
+    // 擷取英文例句
+    function extractExampleSentence(text) {
+      const match = text.match(/【例句】([^（(]+)/);
+      return match && match[1] ? match[1].trim() : text;
+    }
+
+    // 語音朗讀
+    function speak(text) {
+      if (!text || !window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakFront(event) {
+      if(event) event.stopPropagation();
+      hasInteracted = true;
+      if (reviewQueue.length > 0) speak(reviewQueue[0].front);
+    }
+
+    function speakCurrentFace() {
+      if (reviewQueue.length === 0) return;
+      if (!isFlipped) {
+        speak(reviewQueue[0].front);
+      } else {
+        speak(extractExampleSentence(reviewQueue[0].back));
+      }
+    }
+
+    // 預載圖片
+    function preloadImages() {
+      const preloadCount = Math.min(4, reviewQueue.length);
+      for (let i = 0; i < preloadCount; i++) {
+        const word = reviewQueue[i].front;
+        const img = new Image();
+        img.src = `https://loremflickr.com/400/200/${encodeURIComponent(word)}`;
+      }
+    }
+
+    // 卡片翻面
+    function handleFlip() {
+      if (isFinished) return;
+      hasInteracted = true;
+      isFlipped = !isFlipped;
+      updateUI();
+    }
+
+    // SRS 評等邏輯
+    function handleRating(rating) {
+      hasInteracted = true;
+      stats[rating.toLowerCase()] += 1;
+
+      const current = reviewQueue[0];
+      const rest = reviewQueue.slice(1);
+      let newQueue = [];
+
+      switch(rating) {
+        case 'Again':
+          if (rest.length === 0) newQueue = [current];
+          else newQueue = [rest[0], current, ...rest.slice(1)];
+          break;
+        case 'Hard':
+          if (rest.length === 0) newQueue = [current];
+          else {
+            const mid = Math.floor(rest.length / 2);
+            newQueue = [...rest.slice(0, mid), current, ...rest.slice(mid)];
+          }
+          break;
+        case 'Good':
+          newQueue = [...rest, current];
+          break;
+        case 'Easy':
+          newQueue = rest;
+          break;
+      }
+
+      reviewQueue = newQueue;
+      isFlipped = false;
+      if (newQueue.length === 0) {
+        isFinished = true;
+      }
+      updateUI();
+      saveProgress();
+    }
+
+    // 重新開始
+    function restartPractice() {
+      reviewQueue = [...initialCards];
+      stats = { again: 0, hard: 0, good: 0, easy: 0 };
+      isFinished = false;
+      isFlipped = false;
+      updateUI();
+      saveProgress();
+    }
+
+    // 說明視窗開關
+    function toggleInfo(show) {
+      isInfoOpen = show;
+      const modal = document.getElementById('info-modal');
+      if (show) {
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    // 監聽鍵盤快捷鍵
+    function setupKeyboardListeners() {
+      window.addEventListener('keydown', (e) => {
+        if (isInfoOpen) return;
+
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          hasInteracted = true;
+          speakCurrentFace();
+        } else if (e.code === 'Space') {
+          e.preventDefault();
+          handleFlip();
+        } else if (isFlipped && !isFinished) {
+          if (e.key === '1') { e.preventDefault(); handleRating('Again'); }
+          if (e.key === '2') { e.preventDefault(); handleRating('Hard'); }
+          if (e.key === '3') { e.preventDefault(); handleRating('Good'); }
+          if (e.key === '4') { e.preventDefault(); handleRating('Easy'); }
+        }
+      });
+    }
+
+    // 啟動 App
+    window.onload = init;
+
+  </script>
 </body>
 </html>
